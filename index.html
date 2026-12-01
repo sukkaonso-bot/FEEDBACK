@@ -31,9 +31,9 @@
           <span class="inline-block bg-blue-900/50 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full border border-blue-400/30">
             แบบสำรวจความคิดเห็นและประเมินผลระบบสารสนเทศทางการพยาบาล
           </span>
-          <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 bg-emerald-900/40 text-emerald-100 text-xs font-medium px-2.5 py-1 rounded-full border border-emerald-400/30">
-            <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse" id="syncStatusDot"></span>
-            <span id="syncStatusText">กำลังเชื่อมต่อฐานข้อมูล...</span>
+          <span id="connectionBadge" class="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-100 text-xs font-semibold px-3 py-1 rounded-full border border-amber-300/30">
+            <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+            <span id="connectionText">กำลังตรวจสอบการเชื่อมต่อ...</span>
           </span>
         </div>
         <h1 class="text-2xl md:text-3xl font-bold leading-tight">
@@ -44,9 +44,9 @@
         </p>
       </div>
       <div class="no-print shrink-0">
-        <button type="button" onclick="openAdminAuthModal()" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition shadow-sm cursor-pointer">
+        <button type="button" onclick="openAdminAuthModal()" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl transition shadow-sm cursor-pointer">
           <span>🔐 ผู้ดูแลระบบ</span>
-          <span class="bg-white text-[#0B3D6B] text-xs font-bold px-2.5 py-0.5 rounded-full" id="headerAdminBadge">0</span>
+          <span class="bg-white text-[#0B3D6B] text-xs font-bold px-2 py-0.5 rounded-full" id="headerAdminBadge">0</span>
         </button>
       </div>
     </div>
@@ -155,11 +155,11 @@
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs text-slate-500 mb-1">ก่อนใช้ระบบ (ครั้ง)</label>
-                <input type="number" min="0" step="any" name="kpi1_before" placeholder="เช่น 12" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:border-[#1D5EA8]">
+                <input type="number" min="0" name="kpi1_before" placeholder="เช่น 12" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:border-[#1D5EA8]">
               </div>
               <div>
                 <label class="block text-xs text-slate-500 mb-1">หลังใช้ระบบ (ครั้ง)</label>
-                <input type="number" min="0" step="any" name="kpi1_after" placeholder="เช่น 0" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:border-[#1D5EA8]">
+                <input type="number" min="0" name="kpi1_after" placeholder="เช่น 0" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:border-[#1D5EA8]">
               </div>
             </div>
           </div>
@@ -177,11 +177,11 @@
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs text-slate-500 mb-1">ก่อนใช้ระบบ (นาที)</label>
-                <input type="number" min="0" step="any" name="kpi2_before" placeholder="เช่น 120" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:border-[#2E7D4F]">
+                <input type="number" min="0" name="kpi2_before" placeholder="เช่น 120" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:border-[#2E7D4F]">
               </div>
               <div>
                 <label class="block text-xs text-slate-500 mb-1">หลังใช้ระบบ (นาที)</label>
-                <input type="number" min="0" step="any" name="kpi2_after" placeholder="เช่น 5" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:border-[#2E7D4F]">
+                <input type="number" min="0" name="kpi2_after" placeholder="เช่น 5" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:border-[#2E7D4F]">
               </div>
             </div>
           </div>
@@ -195,7 +195,7 @@
             <h2 class="text-lg font-bold text-[#0B3D6B]">ส่วนที่ 3: การประเมินประสิทธิภาพการใช้งานและความพึงพอใจ</h2>
             <p class="text-xs text-slate-500 mt-0.5">เกณฑ์คะแนน: <b>5</b> = มากที่สุด | <b>4</b> = มาก | <b>3</b> = ปานกลาง | <b>2</b> = น้อย | <b>1</b> = น้อยที่สุด</p>
           </div>
-          <button type="button" onclick="fillAllFive()" class="no-print self-start sm:self-auto text-xs bg-blue-50 text-[#1D5EA8] hover:bg-blue-100 font-semibold px-3 py-2 rounded-lg border border-blue-200 transition cursor-pointer">
+          <button type="button" onclick="fillAllFive()" class="no-print self-start sm:self-auto text-xs bg-blue-50 text-[#1D5EA8] hover:bg-blue-100 font-semibold px-3 py-1.5 rounded-lg border border-blue-200 transition cursor-pointer">
             ✨ เลือก 5 คะแนนทั้งหมด (ทดสอบ)
           </button>
         </div>
@@ -243,36 +243,36 @@
 
       <!-- Action Buttons -->
       <div class="no-print flex flex-wrap items-center justify-between gap-4 pt-2">
-        <button type="button" onclick="resetForm()" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 font-semibold text-sm transition cursor-pointer">
+        <button type="button" onclick="resetForm()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 font-semibold text-sm transition cursor-pointer">
           ล้างข้อมูลแบบประเมิน
         </button>
         <div class="flex flex-wrap gap-3">
-          <button type="button" onclick="openAdminAuthModal()" class="px-5 py-3 rounded-xl border border-[#1D5EA8] text-[#1D5EA8] bg-white hover:bg-blue-50 font-semibold text-sm transition cursor-pointer">
+          <button type="button" onclick="openAdminAuthModal()" class="px-5 py-2.5 rounded-xl border border-[#1D5EA8] text-[#1D5EA8] bg-white hover:bg-blue-50 font-semibold text-sm transition cursor-pointer">
             🔐 ผู้ดูแลระบบ: แดชบอร์ดสรุปผล (<span id="savedCountBadge">0</span> ราย)
           </button>
-          <button type="submit" id="submitBtn" class="px-7 py-3 rounded-xl bg-[#2E7D4F] hover:bg-[#1e5635] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md transition cursor-pointer flex items-center gap-2">
-            <span id="submitBtnText">✅ ส่งแบบประเมิน</span>
+          <button type="submit" id="submitBtn" class="px-7 py-2.5 rounded-xl bg-[#2E7D4F] hover:bg-[#1e5635] text-white font-bold text-sm shadow-md transition cursor-pointer disabled:opacity-60">
+            ✅ ส่งแบบประเมิน
           </button>
         </div>
       </div>
 
     </form>
 
-    <!-- Thank You Card (Shown after submit without exposing scores to non-admins) -->
+    <!-- Thank You Card -->
     <div id="resultSection" class="hidden bg-white rounded-2xl p-8 shadow-md border-2 border-[#2E7D4F] text-center space-y-4">
       <div class="w-16 h-16 bg-emerald-100 text-[#2E7D4F] rounded-full flex items-center justify-center text-3xl mx-auto">
         ✓
       </div>
       <div>
-        <span class="inline-block bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full mb-2">บันทึกข้อมูลเข้าสู่ระบบกลางเรียบร้อยแล้ว</span>
+        <span class="inline-block bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full mb-2">บันทึกข้อมูลเรียบร้อยแล้ว</span>
         <h3 class="text-xl font-bold text-slate-800">ขอขอบพระคุณที่ร่วมตอบแบบประเมิน</h3>
         <p class="text-sm text-slate-600 mt-1 max-w-md mx-auto">
-          ข้อมูลความคิดเห็นและข้อเสนอแนะของท่านได้รับการบันทึกเข้าสู่ฐานข้อมูลส่วนกลางเรียบร้อยแล้ว เพื่อนำไปใช้พัฒนาคุณภาพการดูแลผู้ป่วยต่อไป
+          ข้อมูลความคิดเห็นและข้อเสนอแนะของท่านได้รับการบันทึกเข้าสู่ระบบเรียบร้อยแล้ว เพื่อนำไปใช้พัฒนาคุณภาพการดูแลผู้ป่วยต่อไป
         </p>
       </div>
 
       <div class="no-print flex flex-wrap justify-center gap-3 pt-3">
-        <button type="button" onclick="resetForNextPerson()" class="px-6 py-3 rounded-xl bg-[#1D5EA8] hover:bg-[#0B3D6B] text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+        <button type="button" onclick="resetForNextPerson()" class="px-6 py-2.5 rounded-xl bg-[#1D5EA8] hover:bg-[#0B3D6B] text-white text-sm font-semibold shadow-sm transition cursor-pointer">
           ➕ ทำแบบประเมินสำหรับผู้ตอบท่านถัดไป
         </button>
       </div>
@@ -285,11 +285,11 @@
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border border-slate-200">
       <div class="bg-[#0B3D6B] text-white px-6 py-4 flex items-center justify-between">
         <h3 class="font-bold text-base">🔐 เข้าสู่โหมดผู้ดูแลระบบ (Admin)</h3>
-        <button type="button" onclick="closeAdminAuthModal()" class="text-white/80 hover:text-white text-xl font-bold cursor-pointer p-1">&times;</button>
+        <button type="button" onclick="closeAdminAuthModal()" class="text-white/80 hover:text-white text-xl font-bold cursor-pointer">&times;</button>
       </div>
       <form onsubmit="verifyAdminPin(event)" class="p-6 space-y-4">
         <p class="text-xs text-slate-600 leading-relaxed">
-          กรุณากรอกรหัสผ่านผู้ดูแลระบบเพื่อเข้าดูคะแนนผลการประเมินรวมจากทุกเครื่อง ค่าเฉลี่ยรายข้อ (Mean / S.D.) และส่งออกไฟล์ Excel
+          กรุณากรอกรหัสผ่านผู้ดูแลระบบเพื่อเข้าดูคะแนนผลการประเมิน ค่าเฉลี่ยรายข้อ (Mean / S.D.) และส่งออกไฟล์ Excel
         </p>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1.5">รหัสผ่านผู้ดูแลระบบ</label>
@@ -297,10 +297,10 @@
           <p id="adminPinError" class="text-xs text-red-600 font-semibold mt-1.5 hidden">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</p>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeAdminAuthModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 text-sm font-semibold cursor-pointer">
+          <button type="button" onclick="closeAdminAuthModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 text-sm font-semibold cursor-pointer">
             ยกเลิก
           </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#1D5EA8] hover:bg-[#0B3D6B] text-white text-sm font-bold shadow-sm cursor-pointer">
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#1D5EA8] hover:bg-[#0B3D6B] text-white text-sm font-bold shadow-sm cursor-pointer">
             เข้าสู่แดชบอร์ด
           </button>
         </div>
@@ -312,24 +312,26 @@
   <div id="dashboardModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="bg-[#0B3D6B] text-white px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-3">
           <h3 class="font-bold text-lg">📊 สรุปผลรวมการประเมินทั้งหมด</h3>
-          <span class="bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">เรียลไทม์</span>
+          <button type="button" onclick="refreshRemoteData(true)" class="text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg transition cursor-pointer">
+            🔄 รีเฟรชข้อมูล
+          </button>
         </div>
-        <button type="button" onclick="closeDashboardModal()" class="text-white/80 hover:text-white text-xl font-bold cursor-pointer p-1">&times;</button>
+        <button type="button" onclick="closeDashboardModal()" class="text-white/80 hover:text-white text-xl font-bold cursor-pointer">&times;</button>
       </div>
       <div id="dashboardBody" class="p-6 overflow-y-auto space-y-6 flex-1">
         <!-- Dashboard content injected here -->
       </div>
       <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex flex-wrap justify-between items-center gap-3">
-        <button type="button" onclick="openClearConfirmModal()" class="text-xs text-red-600 hover:underline font-semibold cursor-pointer py-2">
+        <button type="button" onclick="openClearConfirmModal()" class="text-xs text-red-600 hover:underline font-semibold cursor-pointer">
           🗑️ ล้างข้อมูลสะสมทั้งหมด
         </button>
         <div class="flex gap-2">
-          <button type="button" onclick="exportSummaryCsv()" class="px-4 py-2.5 rounded-xl bg-[#2E7D4F] hover:bg-[#1e5635] text-white text-sm font-semibold cursor-pointer">
+          <button type="button" onclick="exportSummaryCsv()" class="px-4 py-2 rounded-xl bg-[#2E7D4F] hover:bg-[#1e5635] text-white text-sm font-semibold cursor-pointer">
             📥 ส่งออกผลเป็นไฟล์ Excel (.csv)
           </button>
-          <button type="button" onclick="closeDashboardModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold cursor-pointer">
+          <button type="button" onclick="closeDashboardModal()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold cursor-pointer">
             ปิดหน้าต่าง
           </button>
         </div>
@@ -337,38 +339,33 @@
     </div>
   </div>
 
-  <!-- Clear Confirmation Modal (Replaces browser confirm()) -->
+  <!-- Confirm Clear Modal -->
   <div id="clearConfirmModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-[60]">
-    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl overflow-hidden border border-slate-200">
-      <div class="bg-red-600 text-white px-5 py-3.5 flex items-center justify-between">
-        <h3 class="font-bold text-base">⚠️ ยืนยันการล้างข้อมูลทั้งหมด</h3>
-        <button type="button" onclick="closeClearConfirmModal()" class="text-white/80 hover:text-white text-xl font-bold cursor-pointer">&times;</button>
-      </div>
-      <div class="p-5 space-y-4">
-        <p class="text-sm text-slate-700 leading-relaxed">
-          คุณต้องการลบข้อมูลผลการประเมินสะสมทั้งหมดออกจากฐานข้อมูลใช่หรือไม่? การดำเนินการนี้ไม่สามารถย้อนกลับได้
-        </p>
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeClearConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 text-sm font-semibold cursor-pointer">
-            ยกเลิก
-          </button>
-          <button type="button" id="confirmClearBtn" onclick="executeClearAllStored()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-sm cursor-pointer">
-            ยืนยันลบทั้งหมด
-          </button>
-        </div>
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl overflow-hidden border border-slate-200 p-6 space-y-4">
+      <h4 class="font-bold text-slate-800 text-base">ยืนยันการล้างข้อมูลทั้งหมด?</h4>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        ข้อมูลผลการประเมินสะสมทั้งหมดจะถูกลบออกจากฐานข้อมูลอย่างถาวรและไม่สามารถกู้คืนได้
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeClearConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 text-sm font-semibold cursor-pointer">
+          ยกเลิก
+        </button>
+        <button type="button" onclick="confirmClearAllStored()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold cursor-pointer">
+          ยืนยันลบข้อมูล
+        </button>
       </div>
     </div>
   </div>
 
   <!-- Custom Alert / Toast -->
-  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm px-5 py-3 rounded-xl shadow-lg hidden z-[70] transition text-center max-w-[90vw]"></div>
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm px-5 py-3 rounded-xl shadow-lg hidden z-50 transition"></div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <script>
+    // =========================================================================
+    // ตั้งค่า Web App URL ของ Google Apps Script ที่นี่
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzCp_irr0h98nWo9_sc2F2UTk16Wt_mvnkGmKQMZ8c7SLjN-VEWW8fSkGsv22Jv_hDWoQ/exec';
 
-    // Evaluation Domains & Items (4 Domains, 13 Questions)
     const DOMAINS = [
       {
         id: 'd1',
@@ -410,88 +407,72 @@
     ];
 
     const ADMIN_PIN = '1234';
+    const LOCAL_STORAGE_KEY = 'iv_monitoring_eval_backup_v1';
     let isAdminUnlocked = false;
     let storedResponses = [];
-    let currentUser = null;
-    let db = null;
-    let auth = null;
-    let isCloudReady = false;
 
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'iv-monitoring-eval-app';
-
-    // Update connection indicator in Header
-    function setSyncStatus(state, text) {
-      const dot = document.getElementById('syncStatusDot');
-      const label = document.getElementById('syncStatusText');
-      if (!dot || !label) return;
-      label.textContent = text;
-      dot.className = 'w-2 h-2 rounded-full ' + (
-        state === 'online' ? 'bg-emerald-400' :
-        state === 'offline' ? 'bg-amber-400' :
-        'bg-amber-300 animate-pulse'
-      );
+    function isScriptConfigured() {
+      return GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/');
     }
 
-    // Initialize Cloud Database & Real-time Listener
-    async function initCloudSync() {
-      try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          setSyncStatus('offline', 'โหมดออฟไลน์ (ไม่พบการตั้งค่าฐานข้อมูล)');
-          return;
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        // Authenticate first before any Firestore operations
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        currentUser = auth.currentUser;
-        if (!currentUser) {
-          setSyncStatus('offline', 'ไม่สามารถยืนยันตัวตนกับระบบได้');
-          return;
-        }
-
-        isCloudReady = true;
-        setSyncStatus('online', 'ซิงก์ข้อมูลออนไลน์เรียลไทม์');
-
-        // Listen to public shared collection so responses from all devices aggregate together
-        const responsesRef = collection(db, 'artifacts', appId, 'public', 'data', 'iv_evaluations');
-        onSnapshot(
-          responsesRef,
-          (snapshot) => {
-            const list = [];
-            snapshot.forEach((docSnap) => {
-              list.push({ id: docSnap.id, ...docSnap.data() });
-            });
-            // Sort chronologically in memory
-            list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-            storedResponses = list;
-            updateSavedCount();
-
-            // Refresh dashboard live if currently open
-            const dashModal = document.getElementById('dashboardModal');
-            if (dashModal && !dashModal.classList.contains('hidden')) {
-              renderDashboardContent();
-            }
-          },
-          (error) => {
-            console.error('Snapshot error:', error);
-            setSyncStatus('offline', 'การเชื่อมต่อข้อมูลขัดข้อง');
-          }
-        );
-      } catch (err) {
-        console.error('Cloud init error:', err);
-        setSyncStatus('offline', 'เชื่อมต่อฐานข้อมูลไม่สำเร็จ');
+    function setConnectionStatus(status, text) {
+      const badge = document.getElementById('connectionBadge');
+      const label = document.getElementById('connectionText');
+      if (!badge || !label) return;
+      label.textContent = text;
+      if (status === 'online') {
+        badge.className = 'inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-300/40';
+        badge.querySelector('span:first-child').className = 'w-2 h-2 rounded-full bg-emerald-300';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-100 text-xs font-semibold px-3 py-1 rounded-full border border-amber-300/40';
+        badge.querySelector('span:first-child').className = 'w-2 h-2 rounded-full bg-amber-300';
       }
     }
 
-    // Render Likert Scale Questions Table
+    function loadLocalBackup() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalBackup(list) {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    async function refreshRemoteData(notify = false) {
+      if (!isScriptConfigured()) {
+        storedResponses = loadLocalBackup();
+        updateSavedCount();
+        setConnectionStatus('offline', 'โหมดออฟไลน์ (กรุณาใส่ลิงก์ Google Apps Script)');
+        return;
+      }
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, { method: 'GET' });
+        const data = await res.json();
+        if (data && Array.isArray(data.records)) {
+          storedResponses = data.records;
+          saveLocalBackup(storedResponses);
+          updateSavedCount();
+          setConnectionStatus('online', 'เชื่อมต่อ Google Sheets ออนไลน์แล้ว');
+          if (isAdminUnlocked && !document.getElementById('dashboardModal').classList.contains('hidden')) {
+            renderDashboardContent();
+          }
+          if (notify) showToast('อัปเดตข้อมูลล่าสุดจาก Google Sheets เรียบร้อย');
+        }
+      } catch (err) {
+        storedResponses = loadLocalBackup();
+        updateSavedCount();
+        setConnectionStatus('offline', 'เชื่อมต่อฐานข้อมูลไม่สำเร็จ (ใช้ข้อมูลสำรองชั่วคราว)');
+        if (notify) showToast('ไม่สามารถเชื่อมต่อ Google Sheets ได้ในขณะนี้');
+      }
+    }
+
     function renderQuestions() {
       const tbody = document.getElementById('questionsBody');
       if (!tbody) return;
@@ -532,67 +513,74 @@
 
     async function handleSubmit(e) {
       e.preventDefault();
+      const form = e.target;
       const submitBtn = document.getElementById('submitBtn');
-      const submitBtnText = document.getElementById('submitBtnText');
-      if (submitBtn) submitBtn.disabled = true;
-      if (submitBtnText) submitBtnText.textContent = '⏳ กำลังบันทึกข้อมูล...';
+      const formData = new FormData(form);
 
-      try {
-        const form = e.target;
-        const formData = new FormData(form);
+      let role = formData.get('role');
+      if (role === 'อื่น ๆ') {
+        const otherText = document.getElementById('roleOtherText').value.trim();
+        role = otherText ? `อื่น ๆ (${otherText})` : 'อื่น ๆ';
+      }
 
-        let role = formData.get('role');
-        if (role === 'อื่น ๆ') {
-          const otherText = document.getElementById('roleOtherText').value.trim();
-          role = otherText ? `อื่น ๆ (${otherText})` : 'อื่น ๆ';
-        }
-
-        const scores = {};
-        DOMAINS.forEach(d => {
-          d.items.forEach(item => {
-            scores[item.id] = Number(formData.get(item.id) || 0);
-          });
+      const scores = {};
+      DOMAINS.forEach(d => {
+        d.items.forEach(item => {
+          scores[item.id] = Number(formData.get(item.id) || 0);
         });
+      });
 
-        const record = {
-          createdAt: Date.now(),
-          timestamp: new Date().toLocaleString('th-TH'),
-          role: String(role || '-'),
-          experience: String(formData.get('experience') || '-'),
-          duration: String(formData.get('duration') || '-'),
-          ward: (formData.get('ward') || '').trim() || '-',
-          kpi1_target: (formData.get('kpi1_target') || '').trim() || '-',
-          kpi1_before: formData.get('kpi1_before') !== '' && formData.get('kpi1_before') !== null ? Number(formData.get('kpi1_before')) : null,
-          kpi1_after: formData.get('kpi1_after') !== '' && formData.get('kpi1_after') !== null ? Number(formData.get('kpi1_after')) : null,
-          kpi2_target: (formData.get('kpi2_target') || '').trim() || '-',
-          kpi2_before: formData.get('kpi2_before') !== '' && formData.get('kpi2_before') !== null ? Number(formData.get('kpi2_before')) : null,
-          kpi2_after: formData.get('kpi2_after') !== '' && formData.get('kpi2_after') !== null ? Number(formData.get('kpi2_after')) : null,
-          scores,
-          strengths: (formData.get('strengths') || '').trim(),
-          issues: (formData.get('issues') || '').trim(),
-          suggestions: (formData.get('suggestions') || '').trim()
-        };
+      const record = {
+        timestamp: new Date().toLocaleString('th-TH'),
+        role,
+        experience: formData.get('experience'),
+        duration: formData.get('duration'),
+        ward: (formData.get('ward') || '').trim() || '-',
+        kpi1_target: (formData.get('kpi1_target') || '').trim() || '-',
+        kpi1_before: formData.get('kpi1_before') !== '' ? Number(formData.get('kpi1_before')) : null,
+        kpi1_after: formData.get('kpi1_after') !== '' ? Number(formData.get('kpi1_after')) : null,
+        kpi2_target: (formData.get('kpi2_target') || '').trim() || '-',
+        kpi2_before: formData.get('kpi2_before') !== '' ? Number(formData.get('kpi2_before')) : null,
+        kpi2_after: formData.get('kpi2_after') !== '' ? Number(formData.get('kpi2_after')) : null,
+        scores,
+        strengths: (formData.get('strengths') || '').trim(),
+        issues: (formData.get('issues') || '').trim(),
+        suggestions: (formData.get('suggestions') || '').trim()
+      };
 
-        if (isCloudReady && db && currentUser) {
-          const responsesRef = collection(db, 'artifacts', appId, 'public', 'data', 'iv_evaluations');
-          await addDoc(responsesRef, record);
-        } else {
-          // Fallback in-memory if offline environment
-          storedResponses.push({ id: 'local_' + Date.now(), ...record });
+      submitBtn.disabled = true;
+      submitBtn.textContent = '⏳ กำลังบันทึกข้อมูล...';
+
+      if (isScriptConfigured()) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'add', record })
+          });
+          storedResponses.push(record);
+          saveLocalBackup(storedResponses);
+          updateSavedCount();
+          setTimeout(() => refreshRemoteData(false), 1500);
+        } catch (err) {
+          storedResponses.push(record);
+          saveLocalBackup(storedResponses);
           updateSavedCount();
         }
-
-        document.getElementById('evalForm').classList.add('hidden');
-        document.getElementById('resultSection').classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast('บันทึกผลแบบประเมินเข้าสู่ฐานข้อมูลเรียบร้อยแล้ว');
-      } catch (err) {
-        console.error('Submit error:', err);
-        showToast('เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่อีกครั้ง');
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-        if (submitBtnText) submitBtnText.textContent = '✅ ส่งแบบประเมิน';
+      } else {
+        storedResponses.push(record);
+        saveLocalBackup(storedResponses);
+        updateSavedCount();
       }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = '✅ ส่งแบบประเมิน';
+
+      document.getElementById('evalForm').classList.add('hidden');
+      document.getElementById('resultSection').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('บันทึกผลแบบประเมินเรียบร้อยแล้ว');
     }
 
     function resetForm() {
@@ -640,15 +628,22 @@
       }
     }
 
+    function openDashboardModal() {
+      const modal = document.getElementById('dashboardModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderDashboardContent();
+      refreshRemoteData(false);
+    }
+
     function renderDashboardContent() {
       const body = document.getElementById('dashboardBody');
-      if (!body) return;
       const list = storedResponses;
 
       if (!list.length) {
         body.innerHTML = `<div class="text-center py-12 text-slate-500">
           <div class="text-4xl mb-2">📭</div>
-          <p class="font-semibold">ยังไม่มีข้อมูลการประเมินที่บันทึกไว้ในฐานข้อมูล</p>
+          <p class="font-semibold">ยังไม่มีข้อมูลการประเมินที่บันทึกไว้</p>
           <p class="text-xs mt-1">กรุณากรอกแบบประเมินและกดปุ่ม "ส่งแบบประเมิน" เพื่อเริ่มสะสมข้อมูล</p>
         </div>`;
         return;
@@ -660,7 +655,7 @@
       let grandCount = 0;
 
       allItems.forEach(item => {
-        const vals = list.map(r => (r.scores && r.scores[item.id]) ? Number(r.scores[item.id]) : 0).filter(v => v > 0);
+        const vals = list.map(r => r.scores[item.id]).filter(v => v > 0);
         const mean = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
         const variance = vals.length > 1
           ? vals.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / (vals.length - 1)
@@ -678,12 +673,12 @@
 
       const totalMean = grandCount ? (grandSum / grandCount).toFixed(2) : '0.00';
 
-      const kpi1BeforeVals = list.map(r => r.kpi1_before).filter(v => v !== null && v !== undefined && !isNaN(v));
-      const kpi1AfterVals = list.map(r => r.kpi1_after).filter(v => v !== null && v !== undefined && !isNaN(v));
-      const kpi2BeforeVals = list.map(r => r.kpi2_before).filter(v => v !== null && v !== undefined && !isNaN(v));
-      const kpi2AfterVals = list.map(r => r.kpi2_after).filter(v => v !== null && v !== undefined && !isNaN(v));
+      const kpi1BeforeVals = list.map(r => r.kpi1_before).filter(v => v !== null);
+      const kpi1AfterVals = list.map(r => r.kpi1_after).filter(v => v !== null);
+      const kpi2BeforeVals = list.map(r => r.kpi2_before).filter(v => v !== null);
+      const kpi2AfterVals = list.map(r => r.kpi2_after).filter(v => v !== null);
 
-      const avg = arr => arr.length ? (arr.reduce((a, b) => a + Number(b), 0) / arr.length).toFixed(1) : '-';
+      const avg = arr => arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1) : '-';
       const latestKpi1Target = [...list].reverse().find(r => r.kpi1_target && r.kpi1_target !== '-')?.kpi1_target || '0 ครั้ง/เดือน';
       const latestKpi2Target = [...list].reverse().find(r => r.kpi2_target && r.kpi2_target !== '-')?.kpi2_target || 'ไม่เกิน 15 นาที/เดือน';
 
@@ -709,7 +704,7 @@
           </div>
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
             <div class="text-xs text-slate-600 font-semibold">อัปเดตข้อมูลล่าสุด</div>
-            <div class="text-sm font-bold text-slate-800 mt-2">${escapeHtml(list[list.length - 1].timestamp)}</div>
+            <div class="text-sm font-bold text-slate-800 mt-2">${list[list.length - 1].timestamp}</div>
           </div>
         </div>
 
@@ -753,13 +748,6 @@
       `;
     }
 
-    function openDashboardModal() {
-      const modal = document.getElementById('dashboardModal');
-      renderDashboardContent();
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
     function closeDashboardModal() {
       const modal = document.getElementById('dashboardModal');
       modal.classList.add('hidden');
@@ -768,7 +756,7 @@
 
     function openClearConfirmModal() {
       if (!storedResponses.length) {
-        showToast('ยังไม่มีข้อมูลสำหรับล้าง');
+        showToast('ไม่มีข้อมูลสะสมให้ล้าง');
         return;
       }
       const modal = document.getElementById('clearConfirmModal');
@@ -782,39 +770,23 @@
       modal.classList.remove('flex');
     }
 
-    async function executeClearAllStored() {
-      if (!storedResponses.length) {
-        closeClearConfirmModal();
-        return;
+    async function confirmClearAllStored() {
+      closeClearConfirmModal();
+      if (isScriptConfigured()) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'clear' })
+          });
+        } catch (err) {}
       }
-      const btn = document.getElementById('confirmClearBtn');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'กำลังลบ...';
-      }
-
-      try {
-        if (isCloudReady && db && currentUser) {
-          const deletePromises = storedResponses
-            .filter(item => item.id)
-            .map(item => deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'iv_evaluations', item.id)));
-          await Promise.all(deletePromises);
-        } else {
-          storedResponses = [];
-          updateSavedCount();
-          renderDashboardContent();
-        }
-        closeClearConfirmModal();
-        showToast('ล้างข้อมูลผลประเมินสะสมทั้งหมดเรียบร้อยแล้ว');
-      } catch (err) {
-        console.error('Clear all error:', err);
-        showToast('เกิดข้อผิดพลาดในการลบข้อมูล กรุณาลองใหม่');
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = 'ยืนยันลบทั้งหมด';
-        }
-      }
+      storedResponses = [];
+      saveLocalBackup([]);
+      updateSavedCount();
+      renderDashboardContent();
+      showToast('ล้างข้อมูลผลประเมินสะสมเรียบร้อยแล้ว');
     }
 
     function exportSummaryCsv() {
@@ -833,21 +805,21 @@
       const csvRows = [headers.join(',')];
 
       list.forEach((r, idx) => {
-        const vals = qIds.map(id => (r.scores && r.scores[id]) ? Number(r.scores[id]) : 0);
+        const vals = qIds.map(id => r.scores[id] || 0);
         const avg = (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2);
         const row = [
           idx + 1,
-          `"${(r.timestamp || '').replace(/"/g, '""')}"`,
+          `"${r.timestamp}"`,
           `"${(r.role || '').replace(/"/g, '""')}"`,
-          `"${(r.experience || '').replace(/"/g, '""')}"`,
-          `"${(r.duration || '').replace(/"/g, '""')}"`,
+          `"${r.experience || ''}"`,
+          `"${r.duration || ''}"`,
           `"${(r.ward || '').replace(/"/g, '""')}"`,
           `"${(r.kpi1_target || '').replace(/"/g, '""')}"`,
-          r.kpi1_before !== null && r.kpi1_before !== undefined ? r.kpi1_before : '',
-          r.kpi1_after !== null && r.kpi1_after !== undefined ? r.kpi1_after : '',
+          r.kpi1_before !== null ? r.kpi1_before : '',
+          r.kpi1_after !== null ? r.kpi1_after : '',
           `"${(r.kpi2_target || '').replace(/"/g, '""')}"`,
-          r.kpi2_before !== null && r.kpi2_before !== undefined ? r.kpi2_before : '',
-          r.kpi2_after !== null && r.kpi2_after !== undefined ? r.kpi2_after : '',
+          r.kpi2_before !== null ? r.kpi2_before : '',
+          r.kpi2_after !== null ? r.kpi2_after : '',
           ...vals,
           avg,
           `"${(r.strengths || '').replace(/"/g, '""').replace(/\n/g, ' ')}"`,
@@ -880,28 +852,12 @@
       box.textContent = msg;
       box.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
     }
 
-    // Expose handlers to global window for inline HTML attributes
-    window.fillAllFive = fillAllFive;
-    window.handleSubmit = handleSubmit;
-    window.resetForm = resetForm;
-    window.resetForNextPerson = resetForNextPerson;
-    window.openAdminAuthModal = openAdminAuthModal;
-    window.closeAdminAuthModal = closeAdminAuthModal;
-    window.verifyAdminPin = verifyAdminPin;
-    window.openDashboardModal = openDashboardModal;
-    window.closeDashboardModal = closeDashboardModal;
-    window.openClearConfirmModal = openClearConfirmModal;
-    window.closeClearConfirmModal = closeClearConfirmModal;
-    window.executeClearAllStored = executeClearAllStored;
-    window.exportSummaryCsv = exportSummaryCsv;
-
-    // Initialize UI and real-time sync
+    // Initialize
     renderQuestions();
-    updateSavedCount();
-    initCloudSync();
+    refreshRemoteData(false);
   </script>
 </body>
 </html>
